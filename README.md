@@ -1,5 +1,7 @@
 # dsh-github-market
 
+English | [中文](README.zh.md)
+
 A **plugin marketplace inside [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)**:
 adds a **Marketplace** tab to the Web **Plugins** page that lists repositories
 tagged with the GitHub topic [`dsh-plugin`](https://github.com/topics/dsh-plugin),

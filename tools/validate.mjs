@@ -54,6 +54,12 @@ if (manifest !== undefined) {
   for (const required of ['index.js', 'client.js', 'cordis.patch.yml', 'snapshot.json', 'icon.svg', 'locale/*.json', 'docs']) {
     if (!files.includes(required)) fail(`package.json: files[] is missing "${required}"`)
   }
+  if (files.includes('README.md') && !files.includes('README.zh.md')) {
+    fail('package.json: files[] lists README.md but not its Chinese counterpart README.zh.md')
+  }
+  if (files.includes('README.zh.md') && !files.includes('README.md')) {
+    fail('package.json: files[] lists README.zh.md but not README.md')
+  }
   for (const exported of Object.values(exportsMap)) {
     const path = String(exported).replace(/^\.\//u, '')
     if (path.includes('*')) continue
