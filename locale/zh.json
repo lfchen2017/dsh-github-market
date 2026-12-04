@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "GitHub 插件市场",
+    "description": "在 Plugins 页面新增「插件市场」标签页，列出带有 GitHub topic dsh-plugin 的仓库：可搜索、按星标或最近更新排序、打开仓库，或直接通过 Plugins 的安装流程安装。Host 调用 GitHub 搜索接口并缓存十分钟；GitHub 不可用或已限流时，显示插件内置的快照并标注快照日期。只有声明了 DSH bundle 的仓库可以安装，且包必须位于仓库根目录。关闭本插件只会移除该标签页，不影响其他插件。",
+    "detail": "docs/DETAIL.zh.md"
+  }
+}

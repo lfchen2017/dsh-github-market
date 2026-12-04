@@ -1,0 +1,1 @@
+![Marketplace tab: a search field above plugin cards, the highlighted card offering an install button](preview.svg)

@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "GitHub marketplace",
+    "description": "Adds a Marketplace tab to the Plugins page that lists repositories tagged with the GitHub topic dsh-plugin. Search by keyword, sort by stars or recent activity, open a repository on GitHub, or install it through the Plugins install flow. The Host reads GitHub's search API and caches each listing for ten minutes; when GitHub is unreachable or rate limiting, a snapshot bundled with the plugin is shown and labeled with its date. Only a repository that declares a DSH bundle can be installed, and the package must sit at the repository root. Turning the plugin off removes the tab and changes nothing else.",
+    "detail": "docs/DETAIL.md"
+  }
+}

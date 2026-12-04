@@ -1,0 +1,14 @@
+# Marketplace row for the Web Plugins page.
+# The Host half serves the listing route; the Client half renders the tab.
+# Config fields are optional and read at activation (no Config schema export):
+#   topic        GitHub topic to list                  (default: dsh-plugin)
+#   perPage      repositories per request, 5-50         (default: 20)
+#   cacheTtlMs   how long one listing is cached         (default: 600000)
+#   timeoutMs    upstream request deadline              (default: 15000)
+#   maxPage      last page the route answers            (default: 50)
+#   token        optional GitHub token for higher limits
+- insert:
+    - id: github-market
+      name: 'dsh-github-market'
+      config:
+        topic: dsh-plugin
