@@ -6,7 +6,7 @@
 列出带 GitHub topic [`dsh-plugin`](https://github.com/topics/dsh-plugin) 的仓库，
 并用 DSH 自带的安装流程安装。
 
-![插件市场标签页：搜索框位于卡片上方，高亮卡片的按钮用于安装](docs/preview.svg)
+![DSH 的 Plugins 页面里的「插件市场」标签页：搜索框、仅显示 dsh 仓库的复选框、排序菜单，以及带「安装」「GitHub」按钮的插件卡片](docs/marketplace.png)
 
 ## 功能
 

@@ -1,1 +1,1 @@
-![Marketplace tab: a search field above plugin cards, the highlighted card offering an install button](preview.svg)
+![The Marketplace tab in the DSH Plugins page, listing repositories from the GitHub topic dsh-plugin with Install actions](marketplace.png)

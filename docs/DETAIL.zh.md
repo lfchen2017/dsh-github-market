@@ -1,1 +1,1 @@
-![插件市场标签页：搜索框位于卡片上方，高亮卡片的按钮用于安装](preview.svg)
+![DSH 的 Plugins 页面里的「插件市场」标签页，列出 GitHub topic dsh-plugin 的仓库并提供安装按钮](marketplace.png)

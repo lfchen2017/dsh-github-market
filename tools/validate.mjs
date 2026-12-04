@@ -11,6 +11,47 @@ import { fileURLToPath } from 'node:url'
 const ROOT = dirname(dirname(fileURLToPath(import.meta.url)))
 const problems = []
 
+/** Leading bytes that identify a supported raster format. */
+const RASTER_MAGIC = {
+  png: [0x89, 0x50, 0x4e, 0x47],
+  jpg: [0xff, 0xd8, 0xff],
+  jpeg: [0xff, 0xd8, 0xff],
+  webp: [0x52, 0x49, 0x46, 0x46],
+  gif: [0x47, 0x49, 0x46],
+}
+
+/** Check one detail image: a self-contained SVG, or a real raster file. */
+async function verifyImage(relative) {
+  const extension = relative.slice(relative.lastIndexOf('.') + 1).toLowerCase()
+  if (extension === 'svg') {
+    const body = await text(relative)
+    if (body === '') return
+    if (!/<svg[\s\S]*<\/svg>\s*$/u.test(body)) fail(`${relative}: not a complete SVG`)
+    if (/<script|onload=|<image|<foreignObject|<style/u.test(body)) {
+      fail(`${relative}: SVG must stay self-contained (no script/style/image/foreignObject)`)
+    }
+    if (Buffer.byteLength(body) > 5 * 1024 * 1024) fail(`${relative}: detail images must stay under 5 MiB`)
+    return
+  }
+  const magic = RASTER_MAGIC[extension]
+  if (magic === undefined) {
+    fail(`${relative}: unsupported image type (use svg, png, jpg, webp, or gif)`)
+    return
+  }
+  let buffer
+  try {
+    buffer = await readFile(join(ROOT, relative))
+  } catch (error) {
+    fail(`${relative}: cannot be read (${error.message})`)
+    return
+  }
+  const head = [...buffer.subarray(0, magic.length)]
+  if (!magic.every((byte, index) => head[index] === byte)) {
+    fail(`${relative}: bytes do not look like a ${extension.toUpperCase()} image`)
+  }
+  if (buffer.length > 5 * 1024 * 1024) fail(`${relative}: detail images must stay under 5 MiB`)
+}
+
 /** Record one failure and keep going so a run reports every issue. */
 function fail(message) {
   problems.push(message)
@@ -92,12 +133,7 @@ for (const [file, dict] of [['locale/en.json', en], ['locale/zh.json', zh]]) {
     if (body !== '') {
       const image = body.match(/^!\[[^\]]+\]\(([^)]+)\)\s*$/mu)
       if (image === null) fail(`${detail}: expected one image line "![alt](file)"`)
-      else {
-        const imagePath = join(detail, '..', image[1])
-        const bytes = await text(imagePath)
-        if (bytes === '') fail(`${detail}: image "${image[1]}" is missing`)
-        else if (!/<svg[\s\S]*<\/svg>\s*$/u.test(bytes)) fail(`${imagePath}: not a complete SVG`)
-      }
+      else await verifyImage(join(dirname(detail), image[1]))
     }
   }
 }

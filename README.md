@@ -7,7 +7,7 @@ adds a **Marketplace** tab to the Web **Plugins** page that lists repositories
 tagged with the GitHub topic [`dsh-plugin`](https://github.com/topics/dsh-plugin),
 and installs one through DSH's own install flow.
 
-![Marketplace tab: a search field above plugin cards, the highlighted card offering an install button](docs/preview.svg)
+![The Marketplace tab in the DSH Plugins page: the Installed and Marketplace tabs, a search field, the dsh-name filter, a sort menu, and plugin cards offering Install and GitHub actions](docs/marketplace.png)
 
 ## What it does
 
